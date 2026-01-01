@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .photo-preview {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 50%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5" style="max-width:600px;">
+    <h3 class="text-center mb-4">Edit User</h3>
+    <form method="post" enctype="multipart/form-data">
+        <!-- Role -->
+        <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select class="form-select" name="role" required>
+                <option value="teacher" {% if user.role=='teacher' %}selected{% endif %}>Teacher</option>
+                <option value="student" {% if user.role=='student' %}selected{% endif %}>Student</option>
+            </select>
+        </div>
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" name="username" value="{{ user.username }}" required>
+        </div>
+
+        <!-- Full Name -->
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" name="name" value="{{ user.name }}" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-control" name="password" placeholder="Leave blank to keep current">
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="mb-3">
+            <label class="form-label">Profile Photo</label>
+            <input type="file" class="form-control" name="photo" accept="image/*" onchange="previewPhoto(event)">
+            {% if user.photo %}
+            <img id="photoPreview" src="/{{ user.photo }}" class="photo-preview">
+            {% else %}
+            <img id="photoPreview" class="photo-preview" style="display:none;">
+            {% endif %}
+        </div>
+
+        <!-- Buttons -->
+        <!-- Buttons -->
+<button type="submit" class="btn btn-primary w-100">Update User</button>
+<a href="{{ url_for('dashboard') }}" class="btn btn-secondary w-100 mt-2">
+    <i class="bi bi-x-circle"></i> Cancel
+</a>
+
+    </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Photo Preview Script -->
+<script>
+function previewPhoto(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+        const output = document.getElementById('photoPreview');
+        output.src = reader.result;
+        output.style.display = 'block';
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+</body>
+</html>

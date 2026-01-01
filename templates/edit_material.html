@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Material</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Edit Study Material</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <!-- Material Title -->
+        <div class="mb-3">
+            <label class="form-label">Material Title</label>
+            <input type="text" class="form-control" name="title" value="{{ material.title }}" required>
+        </div>
+
+        <!-- Current File -->
+        <div class="mb-3">
+            <label class="form-label">Current File</label>
+            {% if material.file %}
+            <p>
+                <a href="{{ url_for('download', filename=material.file.split('/')[-1]) }}" target="_blank">
+    {{ material.file.split('/')[-1] }}
+</a>
+
+            </p>
+            {% else %}
+            <p>No file uploaded</p>
+            {% endif %}
+        </div>
+
+        <!-- Replace File -->
+        <div class="mb-3">
+            <label class="form-label">Upload New File (optional)</label>
+            <input type="file" class="form-control" name="file">
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-success w-100">Update Material</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+    </form>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
